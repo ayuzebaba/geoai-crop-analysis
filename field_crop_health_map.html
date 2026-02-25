@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_55237ba0b55051424cf0b1560dfa9cd2 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style="position: fixed; bottom: 30px; left: 30px; z-index: 1000;
+     background-color: white; padding: 15px; border-radius: 8px;
+     border: 2px solid grey; font-size: 14px;">
+    <b>Crop Health (NDVI)</b><br>
+    <i style="background:green;width:12px;height:12px;display:inline-block;"></i> Healthy (NDVI > 0.5)<br>
+    <i style="background:orange;width:12px;height:12px;display:inline-block;"></i> Moderate (0.2 - 0.5)<br>
+    <i style="background:red;width:12px;height:12px;display:inline-block;"></i> Poor (NDVI < 0.2)
+</div>
+    
+            <div class="folium-map" id="map_55237ba0b55051424cf0b1560dfa9cd2" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_55237ba0b55051424cf0b1560dfa9cd2 = L.map(
+                "map_55237ba0b55051424cf0b1560dfa9cd2",
+                {
+                    center: [52.17, -106.5],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_b12eab7ad2fa3700b7c8769bfe5f2a00 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_b12eab7ad2fa3700b7c8769bfe5f2a00.addTo(map_55237ba0b55051424cf0b1560dfa9cd2);
+        
+    
+            var polygon_d82b728b049b17219376360e7994ef66 = L.polygon(
+                [[52.1, -106.65], [52.1, -106.6], [52.14, -106.6], [52.14, -106.65], [52.1, -106.65]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_55237ba0b55051424cf0b1560dfa9cd2);
+        
+    
+            polygon_d82b728b049b17219376360e7994ef66.bindTooltip(
+                `<div>
+                     
+            <b>North Wheat Field</b><br>
+            Crop: Wheat<br>
+            Area: 4036.43 ha<br>
+            NDVI: 0.381<br>
+            Status: Moderate
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_fa4dcce3c9946acbd16b9b120b4b1d56 = L.polygon(
+                [[52.1, -106.55], [52.1, -106.5], [52.14, -106.5], [52.14, -106.55], [52.1, -106.55]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_55237ba0b55051424cf0b1560dfa9cd2);
+        
+    
+            polygon_fa4dcce3c9946acbd16b9b120b4b1d56.bindTooltip(
+                `<div>
+                     
+            <b>South Canola Field</b><br>
+            Crop: Canola<br>
+            Area: 4036.43 ha<br>
+            NDVI: 0.813<br>
+            Status: Healthy
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_d59062dd468102ebb0d87d8d70deb911 = L.polygon(
+                [[52.1, -106.45], [52.1, -106.4], [52.14, -106.4], [52.14, -106.45], [52.1, -106.45]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_55237ba0b55051424cf0b1560dfa9cd2);
+        
+    
+            polygon_d59062dd468102ebb0d87d8d70deb911.bindTooltip(
+                `<div>
+                     
+            <b>East Barley Field</b><br>
+            Crop: Barley<br>
+            Area: 4036.43 ha<br>
+            NDVI: 0.649<br>
+            Status: Healthy
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_ce3a74af95c99041b5bde52eb505c0ca = L.polygon(
+                [[52.15, -106.65], [52.15, -106.6], [52.19, -106.6], [52.19, -106.65], [52.15, -106.65]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_55237ba0b55051424cf0b1560dfa9cd2);
+        
+    
+            polygon_ce3a74af95c99041b5bde52eb505c0ca.bindTooltip(
+                `<div>
+                     
+            <b>West Corn Field</b><br>
+            Crop: Corn<br>
+            Area: 4040.96 ha<br>
+            NDVI: 0.549<br>
+            Status: Healthy
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_425ee1b9bfc745b67d4c16521da908c5 = L.polygon(
+                [[52.15, -106.55], [52.15, -106.5], [52.19, -106.5], [52.19, -106.55], [52.15, -106.55]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_55237ba0b55051424cf0b1560dfa9cd2);
+        
+    
+            polygon_425ee1b9bfc745b67d4c16521da908c5.bindTooltip(
+                `<div>
+                     
+            <b>Central Soy Field</b><br>
+            Crop: Soybean<br>
+            Area: 4040.96 ha<br>
+            NDVI: 0.217<br>
+            Status: Moderate
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_94e71ca72ee9452694f4a8ac8c5849ce = L.polygon(
+                [[52.15, -106.45], [52.15, -106.4], [52.19, -106.4], [52.19, -106.45], [52.15, -106.45]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_55237ba0b55051424cf0b1560dfa9cd2);
+        
+    
+            polygon_94e71ca72ee9452694f4a8ac8c5849ce.bindTooltip(
+                `<div>
+                     
+            <b>Ridge Oat Field</b><br>
+            Crop: Oat<br>
+            Area: 4040.96 ha<br>
+            NDVI: 0.217<br>
+            Status: Moderate
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_a4e542800cddffb289fc90c188c7f9eb = L.polygon(
+                [[52.2, -106.65], [52.2, -106.6], [52.24, -106.6], [52.24, -106.65], [52.2, -106.65]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_55237ba0b55051424cf0b1560dfa9cd2);
+        
+    
+            polygon_a4e542800cddffb289fc90c188c7f9eb.bindTooltip(
+                `<div>
+                     
+            <b>Valley Wheat Field</b><br>
+            Crop: Wheat<br>
+            Area: 4045.51 ha<br>
+            NDVI: 0.144<br>
+            Status: Poor
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_481eb23e40a559a88095b65e8fe8d32a = L.polygon(
+                [[52.2, -106.55], [52.2, -106.5], [52.24, -106.5], [52.24, -106.55], [52.2, -106.55]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_55237ba0b55051424cf0b1560dfa9cd2);
+        
+    
+            polygon_481eb23e40a559a88095b65e8fe8d32a.bindTooltip(
+                `<div>
+                     
+            <b>Hillside Canola Field</b><br>
+            Crop: Canola<br>
+            Area: 4045.51 ha<br>
+            NDVI: 0.75<br>
+            Status: Healthy
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_ed0ceb1fc37cf8ac680b142067b96e88 = L.polygon(
+                [[52.2, -106.45], [52.2, -106.4], [52.24, -106.4], [52.24, -106.45], [52.2, -106.45]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_55237ba0b55051424cf0b1560dfa9cd2);
+        
+    
+            polygon_ed0ceb1fc37cf8ac680b142067b96e88.bindTooltip(
+                `<div>
+                     
+            <b>Lakeside Barley Field</b><br>
+            Crop: Barley<br>
+            Area: 4045.51 ha<br>
+            NDVI: 0.551<br>
+            Status: Healthy
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_81acbf6f1863cb3693c48323865b056b = L.polygon(
+                [[52.2, -106.35], [52.2, -106.3], [52.24, -106.3], [52.24, -106.35], [52.2, -106.35]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_55237ba0b55051424cf0b1560dfa9cd2);
+        
+    
+            polygon_81acbf6f1863cb3693c48323865b056b.bindTooltip(
+                `<div>
+                     
+            <b>Prairie Corn Field</b><br>
+            Crop: Corn<br>
+            Area: 4045.51 ha<br>
+            NDVI: 0.631<br>
+            Status: Healthy
+        
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>
